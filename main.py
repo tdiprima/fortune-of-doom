@@ -2,20 +2,20 @@
 """Print one random unread sysadmin horror story. Tracks what you've read in read.json."""
 import html
 import json
-import os
 import random
 import sys
 import urllib.request
+from pathlib import Path
 
 URL = "https://koeln.ccc.de/archiv/w11g/TEXTE/SYSADMIN-HORROR.HTML"
-HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, "stories.html")
-STATE = os.path.join(HERE, "read.json")
+HERE = Path(__file__).resolve().parent
+CACHE = HERE / "stories.html"
+STATE = HERE / "read.json"
 SEP = "-" * 77
 
 
 def stories():
-    if not os.path.exists(CACHE):
+    if not CACHE.exists():
         with urllib.request.urlopen(URL) as r:
             open(CACHE, "wb").write(r.read())
     text = open(CACHE, encoding="latin-1").read()
@@ -26,7 +26,7 @@ def stories():
 
 def main():
     all_stories = stories()
-    read = set(json.load(open(STATE))) if os.path.exists(STATE) else set()
+    read = set(json.load(open(STATE))) if STATE.exists() else set()
     if "--reset" in sys.argv:
         read = set()
     unread = [i for i in range(len(all_stories)) if i not in read]
