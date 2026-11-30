@@ -1,4 +1,4 @@
-# Fortune of Doom 🎲 
+# Fortune of Doom 🐉 
 
 A tiny Python CLI that serves up one random, unread Unix sysadmin horror story from the classic 1992 `comp.unix.admin` thread, and remembers which ones you've already read.
 
