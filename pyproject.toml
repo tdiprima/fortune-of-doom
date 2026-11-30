@@ -1,0 +1,7 @@
+[project]
+name = "fortune-of-doom"
+version = "0.1.0"
+description = "For entertainment"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
