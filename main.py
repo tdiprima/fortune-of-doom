@@ -17,8 +17,8 @@ SEP = "-" * 77
 def stories():
     if not CACHE.exists():
         with urllib.request.urlopen(URL) as r:
-            open(CACHE, "wb").write(r.read())
-    text = open(CACHE, encoding="latin-1").read()
+            CACHE.write_bytes(r.read())
+    text = CACHE.read_text(encoding="latin-1")
     body = text.split("<PRE>", 1)[1].split("</PRE>", 1)[0]
     parts = [html.unescape(p).strip() for p in body.split(SEP)]
     return [p for p in parts[1:] if p]  # parts[0] is the intro
@@ -26,7 +26,7 @@ def stories():
 
 def main():
     all_stories = stories()
-    read = set(json.load(open(STATE))) if STATE.exists() else set()
+    read = set(json.loads(STATE.read_text())) if STATE.exists() else set()
     if "--reset" in sys.argv:
         read = set()
     unread = [i for i in range(len(all_stories)) if i not in read]
@@ -36,7 +36,7 @@ def main():
     print("Story %d of %d (%d left)\n" % (i + 1, len(all_stories), len(unread) - 1))
     print(all_stories[i])
     read.add(i)
-    json.dump(sorted(read), open(STATE, "w"))
+    STATE.write_text(json.dumps(sorted(read)))
 
 
 if __name__ == "__main__":
